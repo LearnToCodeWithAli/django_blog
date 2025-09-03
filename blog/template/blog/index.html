@@ -1,0 +1,13 @@
+{% for post in post_list %}
+<h2> <a href={{ post.id }}>{{ post.title }} </a></h2>
+    {{ post.author }} on {{ post.pub_date }}
+<p> {{ post.post }}</p>
+{% endfor %}
+
+{% if post_list.has_next %}
+<a href="?list_page={{ post_list.next_page_number }}">Older</a>
+{% endif %}
+
+{% if post_list.has_previous %}
+<a href="?list_page={{ post_list.previous_page_number}}">Newer</a>
+{% endif %}
